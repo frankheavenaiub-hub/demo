@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 🤍</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Container to hold all screens in the center -->
+    <main class="app-container">
+
+        <!-- First -->
+        <section id="step-1" class="screen active">
+            <h1>Bebi Gurl!!!!</h1>
+            <p class="subtitle">I Love You</p>
+            <button class="nav-btn" data-target="step-2">I Love You too</button>
+        </section>
+
+        <!-- Second -->
+        <section id="step-2" class="screen hidden">
+            <h1>25th June</h1>
+            <p class="subtitle">One of the best thing happened in my life!</p>
+            <button class="nav-btn" data-target="step-3">Hmm tto?</button>
+        </section>
+
+        <!-- Third -->
+        <section id="step-3" class="screen hidden">
+            <h1>Ask korba na kan?</h1>
+            <button class="nav-btn" data-target="step-4">Ha bolo?</button>
+        </section>
+
+        <!-- Fourth -->
+        <section id="step-4" class="screen hidden">
+            <h1>Karon oidin Tumi Amar Hoiso</h1>
+            <button class="nav-btn" data-target="step-5">Accha?</button>
+        </section>
+
+        <!-- Fifth -->
+        <section id="step-5" class="screen hidden">
+            <h1>Tumi ki Prottek din ee amar hoba?</h1>
+            <div class="button-group">
+                <button id="yes-btn" class="nav-btn" data-target="step-6">Yes</button>
+                <button id="no-btn" class="nav-btn no-btn">No</button>
+            </div>
+        </section>
+
+        <!-- Last -->
+        <section id="step-6" class="screen hidden final-screen">
+            <h1 class="final-title">Happy Girlfriend's Day<br>My Love 🤍</h1>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

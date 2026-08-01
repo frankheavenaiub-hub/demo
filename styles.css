@@ -1,0 +1,162 @@
+:root {
+    --bg-color: #0a0a0a;
+    --text-color: #f4f4f4;
+    --accent-color: #555555;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow: hidden; /* ABSOLUTELY NO SCROLLING */
+    height: 100vh;
+    width: 100vw;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 4.5rem;
+    letter-spacing: -1px;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: #aaaaaa;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* App Container */
+.app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Screen Transitions */
+.screen {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0 10%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    z-index: 10;
+}
+
+.screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    z-index: 1;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.nav-btn {
+    background: transparent;
+    color: var(--text-color);
+    border: 1px solid var(--text-color);
+    padding: 1.2rem 3rem;
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s ease;
+    margin-top: 2rem;
+    min-width: 160px;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--text-color);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: -1;
+    transform-origin: bottom;
+}
+
+.nav-btn:hover {
+    color: var(--bg-color);
+}
+
+.nav-btn:hover::before {
+    transform: translateY(-100%);
+}
+
+.no-btn:hover {
+    border-color: #ff4444; /* Slight red tint for the trick button */
+}
+
+.no-btn:hover::before {
+    background: #ff4444;
+}
+
+/* Final Screen */
+.final-screen {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    height: 100vh;
+}
+
+.final-title {
+    font-size: 6vw;
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 3rem;
+    }
+    .subtitle {
+        font-size: 1.2rem;
+    }
+    .button-group {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .nav-btn {
+        margin-top: 1rem;
+    }
+    .final-title {
+        font-size: 4rem;
+    }
+}
